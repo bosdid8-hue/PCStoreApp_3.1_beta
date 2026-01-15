@@ -1,0 +1,47 @@
+﻿<Window x:Class="WpfApp4.UserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp4"
+        mc:Ignorable="d"
+        Title="UserWindow" Height="450" Width="800" Background="gold">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400*"/>
+            <ColumnDefinition Width="99*"/>
+            <ColumnDefinition Width="281*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>  
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.ColumnSpan="3">
+            <TextBlock Text="Привет, " VerticalAlignment="Center"/>
+            <TextBlock x:Name="UsernameText" FontWeight="Bold" Margin="5,0" VerticalAlignment="Center"/>
+            <Button Content="Мои заказы" Click="ShowOrders_Click" Margin="10,0" Padding="10,3"/>
+            <Button Content="Выйти" Click="Logout_Click" HorizontalAlignment="Right" Padding="10,3"/>
+        </StackPanel>
+
+        <DataGrid Background="GreenYellow" x:Name="ProductsGrid" Grid.Row="1"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="ProductsGrid_SelectionChanged" Grid.ColumnSpan="3">
+            <DataGrid.Columns >
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="120"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:F2} ₽}" Width="100"/>
+                <DataGridTextColumn Header="На складе" Binding="{Binding Stock}" Width="80"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0" Grid.Column="2">
+            <TextBlock Text="Кол-во:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox x:Name="QuantityBox" Width="60" Text="1" TextAlignment="Center"/>
+            <Button Background="GreenYellow" x:Name="BuyClick"  Content="Купить" Click="Buy_Click" Margin="10,0" Padding="15,5" IsEnabled="False"/>
+        </StackPanel>
+    </Grid>
+</Window>

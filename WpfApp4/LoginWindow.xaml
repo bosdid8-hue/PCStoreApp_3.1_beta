@@ -1,0 +1,20 @@
+﻿<Window x:Class="WpfApp4.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp4"
+        mc:Ignorable="d"
+        Title="Window1" Height="450" Width="800"
+        Background="Gold">
+    <Grid Margin="20">
+        <StackPanel Background="DarkGoldenrod">
+            <TextBlock Text="Вход в аккаунт" FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+            <TextBox x:Name="UsernameBox"  Margin="0,5" Width="692"/>
+            <PasswordBox x:Name="PasswordBox" Margin="0,5" Width="697"/>
+            <TextBlock x:Name="ErrorText" Foreground="Red" Margin="0,5,0,10"/>
+            <Button Background="YellowGreen" Content="Войти" Click="Login_Click" Height="30" Margin="0,5" Width="182"/>
+            <Button Background="red" Content="Назад" Click="Back_Click" Height="30" Margin="0,5" Width="183"/>
+        </StackPanel>
+    </Grid>
+</Window>
